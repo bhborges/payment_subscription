@@ -8,7 +8,7 @@ gem "importmap-rails"
 gem "devise"
 gem "tzinfo-data", platforms: %i[windows jruby]
 gem "bootsnap", require: false
-gem "minitest", "~> 5.25"
+gem "minitest", "~> 6.0"
 
 group :development, :test do
   gem "debug", platforms: %i[mri windows], require: "debug/prelude"
