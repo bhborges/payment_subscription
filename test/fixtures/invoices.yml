@@ -1,0 +1,13 @@
+gandalf_january:
+  customer: gandalf
+  reference_month: "2026-01"
+  amount: 99.90
+  status: 2
+  paid_at: 2026-01-15 10:00:00
+
+frodo_failed:
+  customer: frodo
+  reference_month: "2026-01"
+  amount: 149.90
+  status: 3
+  error_message: "Gateway timeout"

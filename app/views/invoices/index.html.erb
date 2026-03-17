@@ -1,0 +1,47 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="bi bi-receipt me-2"></i><%= t('invoices.title') %></h1>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <div class="d-flex gap-2">
+            <%= link_to t('invoices.filter_all'), invoices_path, class: "btn btn-sm #{params[:status].blank? ? 'btn-dark' : 'btn-outline-dark'}" %>
+            <%= link_to t('invoices.filter_pending'), invoices_path(status: :pending), class: "btn btn-sm #{params[:status] == 'pending' ? 'btn-warning' : 'btn-outline-warning'}" %>
+            <%= link_to t('invoices.filter_paid'), invoices_path(status: :paid), class: "btn btn-sm #{params[:status] == 'paid' ? 'btn-success' : 'btn-outline-success'}" %>
+            <%= link_to t('invoices.filter_failed'), invoices_path(status: :failed), class: "btn btn-sm #{params[:status] == 'failed' ? 'btn-danger' : 'btn-outline-danger'}" %>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <% if @invoices.any? %>
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th><%= t('invoices.fields.customer') %></th>
+                    <th><%= t('invoices.fields.reference_month') %></th>
+                    <th><%= t('invoices.fields.amount') %></th>
+                    <th><%= t('invoices.fields.status') %></th>
+                    <th><%= t('invoices.fields.paid_at') %></th>
+                    <th><%= t('invoices.fields.error') %></th>
+                </tr>
+            </thead>
+            <tbody>
+                <% @invoices.each do |invoice| %>
+                <tr>
+                    <td><%= link_to invoice.customer.name, invoice.customer %></td>
+                    <td><%= invoice.reference_month %></td>
+                    <td><%= t('shared.currency') %> <%= number_with_precision(invoice.amount, precision: 2) %></td>
+                    <td><%= render "shared/invoice_status_badge", invoice: invoice %></td>
+                    <td><%= invoice.paid_at&.strftime("%d/%m/%Y %H:%M") || "-" %></td>
+                    <td><%= invoice.error_message || "-" %></td>
+                </tr>
+                <% end %>
+            </tbody>
+        </table>
+        <% else %>
+        <p class="text-muted mb-0"><%= t('invoices.no_invoices') %></p>
+        <% end %>
+    </div>
+</div>

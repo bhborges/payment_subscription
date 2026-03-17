@@ -1,0 +1,203 @@
+"pt-BR":
+  errors:
+    messages:
+      blank: "não pode ficar em branco"
+      taken: "já está em uso"
+      invalid: "não é válido"
+      present: "deve ficar em branco"
+      not_a_number: "não é um número"
+      not_an_integer: "não é um número inteiro"
+      greater_than: "deve ser maior que %{count}"
+      greater_than_or_equal_to: "deve ser maior ou igual a %{count}"
+      less_than: "deve ser menor que %{count}"
+      less_than_or_equal_to: "deve ser menor ou igual a %{count}"
+      too_short: "é muito curto (mínimo: %{count} caracteres)"
+      too_long: "é muito longo (máximo: %{count} caracteres)"
+      inclusion: "não está incluído na lista"
+      confirmation: "não é igual a confirmação"
+
+  app_name: "Sistema de Faturamento"
+
+  shared:
+    actions: "Ações"
+    back: "Voltar"
+    cancel: "Cancelar"
+    save: "Salvar"
+    edit: "Editar"
+    delete: "Excluir"
+    confirm_delete: "Tem certeza que deseja remover %{name}?"
+    no_records: "Nenhum registro encontrado."
+    currency: "R$"
+    day_prefix: "Dia"
+
+  navbar:
+    brand: "Faturamento"
+    dashboard: "Dashboard"
+    customers: "Clientes"
+    invoices: "Faturas"
+    billing: "Faturamento"
+    sign_out: "Sair"
+
+  dashboard:
+    title: "Dashboard"
+    total_customers: "Clientes"
+    paid_invoices: "Faturas Pagas"
+    failed_invoices: "Faturas com Falha"
+    pending_invoices: "Faturas Pendentes"
+    recent_invoices: "Últimas Faturas"
+    no_invoices_yet: "Nenhuma fatura gerada ainda."
+
+  customers:
+    title: "Clientes"
+    new_title: "Novo Cliente"
+    edit_title: "Editar Cliente"
+    new_button: "Novo Cliente"
+    register_first: "Cadastrar primeiro cliente"
+    no_customers: "Nenhum cliente cadastrado."
+    details: "Dados do Cliente"
+    invoice_summary: "Resumo de Faturas"
+    invoice_history: "Histórico de Faturas"
+    no_invoices: "Nenhuma fatura gerada para este cliente."
+    created: "Cliente criado com sucesso."
+    updated: "Cliente atualizado com sucesso."
+    destroyed: "Cliente removido com sucesso."
+    form:
+      name: "Nome"
+      name_placeholder: "Nome completo"
+      email: "Email"
+      email_placeholder: "email@exemplo.com"
+      payment_method: "Forma de Pagamento"
+      payment_method_select: "Selecione..."
+      due_day: "Dia de Vencimento"
+      due_day_select: "Selecione..."
+      amount: "Valor Mensal (R$)"
+      submit_create: "Cadastrar"
+      submit_update: "Atualizar"
+      errors_title: "Erros encontrados:"
+    fields:
+      name: "Nome"
+      email: "Email"
+      payment_method: "Forma de Pagamento"
+      due_day: "Dia Vencimento"
+      amount: "Valor"
+    summary:
+      total: "Total"
+      paid: "Pagas"
+      failed: "Com Falha"
+      pending: "Pendentes"
+
+  invoices:
+    title: "Faturas"
+    filter_all: "Todas"
+    filter_pending: "Pendentes"
+    filter_paid: "Pagas"
+    filter_failed: "Com Falha"
+    no_invoices: "Nenhuma fatura encontrada."
+    fields:
+      customer: "Cliente"
+      reference_month: "Mês Referência"
+      amount: "Valor"
+      status: "Status"
+      paid_at: "Pago em"
+      error: "Erro"
+      processed_at: "Processado em"
+
+  invoice_status:
+    pending: "Pendente"
+    processing: "Processando"
+    paid: "Pago"
+    failed: "Falha"
+
+  billing:
+    title: "Faturamento"
+    run_daily_title: "Executar Faturamento"
+    run_daily_description: "Executa o faturamento para todos os clientes com vencimento hoje (dia %{day})."
+    run_daily_button: "Executar Faturamento Diário"
+    retry_title: "Reprocessar Falhas"
+    retry_description: "Reprocessa todas as faturas com status de falha. Atualmente: %{count} fatura(s) com falha."
+    retry_button: "Reprocessar Faturas com Falha"
+    recent_invoices: "Últimas Faturas Geradas"
+    no_invoices_yet: "Nenhuma fatura gerada ainda. Execute o faturamento diário."
+    run_daily_result: "Faturamento executado: %{paid} pagos, %{failed} falhas, %{skipped} ignorados."
+    retry_result: "Retry executado: %{paid} cobranças recuperadas de %{total} tentativas."
+
+  payment_methods:
+    bank_slip: "Boleto Bancário"
+    credit_card: "Cartão de Crédito"
+    deposit: "Depósito Bancário"
+    pix: "PIX"
+
+  payment_messages:
+    bank_slip_charged: "Boleto emitido"
+    credit_card_charged: "Cartão debitado"
+    deposit_charged: "Depósito solicitado"
+    pix_charged: "PIX gerado"
+
+  billing_processor:
+    already_billed: "Já faturado em %{month}"
+    method_not_found: "Método não encontrado: %{method}"
+    error_billing: "Erro ao faturar %{name}: %{error}"
+    error_retrying: "Erro ao reprocessar invoice #%{id}: %{error}"
+
+  rake:
+    billing_report: "Relatório de Faturamento"
+    retry_report: "Relatório de Retry"
+    date: "Data"
+    total: "Total"
+    paid: "Pagos"
+    failures: "Falhas"
+    skipped: "Ignorados"
+    recovered: "Recuperados"
+
+  activerecord:
+    errors:
+      models:
+        customer:
+          attributes:
+            payment_method:
+              invalid_method: "não é válido"
+        invoice:
+          attributes:
+            reference_month:
+              taken: "já possui fatura neste mês"
+
+  devise:
+    confirmations:
+      confirmed: "Sua conta foi confirmada com sucesso."
+      send_instructions: "Você receberá um email com instruções para confirmação da sua conta."
+      send_paranoid_instructions: "Se o seu email existir, você receberá um email com instruções para confirmação."
+    failure:
+      already_authenticated: "Você já está autenticado."
+      inactive: "Sua conta ainda não foi ativada."
+      invalid: "Email ou senha inválidos."
+      locked: "Sua conta está bloqueada."
+      last_attempt: "Você tem mais uma tentativa antes de sua conta ser bloqueada."
+      not_found_in_database: "Email ou senha inválidos."
+      timeout: "Sua sessão expirou. Por favor, faça login novamente."
+      unauthenticated: "Para continuar, faça login ou registre-se."
+      unconfirmed: "Antes de continuar, confirme a sua conta."
+    mailer:
+      reset_password_instructions:
+        subject: "Instruções para redefinição de senha"
+    passwords:
+      no_token: "Você não pode acessar esta página sem um link de redefinição de senha."
+      send_instructions: "Você receberá um email com instruções para redefinir sua senha."
+      send_paranoid_instructions: "Se o seu email existir, você receberá um email com instruções para redefinir sua senha."
+      updated: "Sua senha foi alterada com sucesso. Você está logado."
+      updated_not_active: "Sua senha foi alterada com sucesso."
+    registrations:
+      destroyed: "Sua conta foi cancelada com sucesso."
+      signed_up: "Bem-vindo! Você se registrou com sucesso."
+      updated: "Sua conta foi atualizada com sucesso."
+    sessions:
+      signed_in: "Login efetuado com sucesso."
+      signed_out: "Logout efetuado com sucesso."
+      already_signed_out: "Logout efetuado com sucesso."
+      new:
+        sign_in: "Entrar"
+        password: "Senha"
+        remember_me: "Lembrar-me"
+    shared:
+      links:
+        sign_in: "Entrar"
+        forgot_password: "Esqueceu sua senha?"

@@ -1,0 +1,186 @@
+en:
+  app_name: "Billing System"
+
+  shared:
+    actions: "Actions"
+    back: "Back"
+    cancel: "Cancel"
+    save: "Save"
+    edit: "Edit"
+    delete: "Delete"
+    confirm_delete: "Are you sure you want to remove %{name}?"
+    no_records: "No records found."
+    currency: "R$"
+    day_prefix: "Day"
+
+  navbar:
+    brand: "Billing"
+    dashboard: "Dashboard"
+    customers: "Customers"
+    invoices: "Invoices"
+    billing: "Billing"
+    sign_out: "Sign out"
+
+  dashboard:
+    title: "Dashboard"
+    total_customers: "Customers"
+    paid_invoices: "Paid Invoices"
+    failed_invoices: "Failed Invoices"
+    pending_invoices: "Pending Invoices"
+    recent_invoices: "Recent Invoices"
+    no_invoices_yet: "No invoices generated yet."
+
+  customers:
+    title: "Customers"
+    new_title: "New Customer"
+    edit_title: "Edit Customer"
+    new_button: "New Customer"
+    register_first: "Register first customer"
+    no_customers: "No customers registered."
+    details: "Customer Details"
+    invoice_summary: "Invoice Summary"
+    invoice_history: "Invoice History"
+    no_invoices: "No invoices generated for this customer."
+    created: "Customer created successfully."
+    updated: "Customer updated successfully."
+    destroyed: "Customer removed successfully."
+    form:
+      name: "Name"
+      name_placeholder: "Full name"
+      email: "Email"
+      email_placeholder: "email@example.com"
+      payment_method: "Payment Method"
+      payment_method_select: "Select..."
+      due_day: "Due Day"
+      due_day_select: "Select..."
+      amount: "Monthly Amount (R$)"
+      submit_create: "Register"
+      submit_update: "Update"
+      errors_title: "Errors found:"
+    fields:
+      name: "Name"
+      email: "Email"
+      payment_method: "Payment Method"
+      due_day: "Due Day"
+      amount: "Amount"
+    summary:
+      total: "Total"
+      paid: "Paid"
+      failed: "Failed"
+      pending: "Pending"
+
+  invoices:
+    title: "Invoices"
+    filter_all: "All"
+    filter_pending: "Pending"
+    filter_paid: "Paid"
+    filter_failed: "Failed"
+    no_invoices: "No invoices found."
+    fields:
+      customer: "Customer"
+      reference_month: "Reference Month"
+      amount: "Amount"
+      status: "Status"
+      paid_at: "Paid at"
+      error: "Error"
+      processed_at: "Processed at"
+
+  invoice_status:
+    pending: "Pending"
+    processing: "Processing"
+    paid: "Paid"
+    failed: "Failed"
+
+  billing:
+    title: "Billing"
+    run_daily_title: "Run Billing"
+    run_daily_description: "Run billing for all customers with due date today (day %{day})."
+    run_daily_button: "Run Daily Billing"
+    retry_title: "Retry Failures"
+    retry_description: "Retry all invoices with failure status. Currently: %{count} invoice(s) with failure."
+    retry_button: "Retry Failed Invoices"
+    recent_invoices: "Latest Generated Invoices"
+    no_invoices_yet: "No invoices generated yet. Run daily billing."
+    run_daily_result: "Billing executed: %{paid} paid, %{failed} failures, %{skipped} skipped."
+    retry_result: "Retry executed: %{paid} charges recovered from %{total} attempts."
+
+  payment_methods:
+    bank_slip: "Bank Slip"
+    credit_card: "Credit Card"
+    deposit: "Bank Deposit"
+    pix: "PIX"
+
+  payment_messages:
+    bank_slip_charged: "Bank slip issued"
+    credit_card_charged: "Credit card charged"
+    deposit_charged: "Deposit requested"
+    pix_charged: "PIX generated"
+
+  billing_processor:
+    already_billed: "Already billed in %{month}"
+    method_not_found: "Method not found: %{method}"
+    error_billing: "Error billing %{name}: %{error}"
+    error_retrying: "Error retrying invoice #%{id}: %{error}"
+
+  rake:
+    billing_report: "Billing Report"
+    retry_report: "Retry Report"
+    date: "Date"
+    total: "Total"
+    paid: "Paid"
+    failures: "Failures"
+    skipped: "Skipped"
+    recovered: "Recovered"
+
+  activerecord:
+    errors:
+      models:
+        customer:
+          attributes:
+            payment_method:
+              invalid_method: "is not valid"
+        invoice:
+          attributes:
+            reference_month:
+              taken: "already has an invoice this month"
+
+  devise:
+    confirmations:
+      confirmed: "Your email address has been successfully confirmed."
+      send_instructions: "You will receive an email with instructions for how to confirm your email address."
+      send_paranoid_instructions: "If your email address exists, you will receive an email with instructions for confirmation."
+    failure:
+      already_authenticated: "You are already signed in."
+      inactive: "Your account is not activated yet."
+      invalid: "Invalid email or password."
+      locked: "Your account is locked."
+      last_attempt: "You have one more attempt before your account is locked."
+      not_found_in_database: "Invalid email or password."
+      timeout: "Your session expired. Please sign in again."
+      unauthenticated: "You need to sign in before continuing."
+      unconfirmed: "You have to confirm your email address before continuing."
+    mailer:
+      reset_password_instructions:
+        subject: "Reset password instructions"
+    passwords:
+      no_token: "You can't access this page without coming from a password reset email."
+      send_instructions: "You will receive an email with instructions on how to reset your password."
+      send_paranoid_instructions: "If your email address exists in our database, you will receive a password recovery link."
+      updated: "Your password has been changed successfully. You are now signed in."
+      updated_not_active: "Your password has been changed successfully."
+    registrations:
+      destroyed: "Your account has been successfully cancelled."
+      signed_up: "Welcome! You have signed up successfully."
+      updated: "Your account has been updated successfully."
+    sessions:
+      signed_in: "Signed in successfully."
+      signed_out: "Signed out successfully."
+      already_signed_out: "Signed out successfully."
+      new:
+        sign_in: "Sign in"
+        password: "Password"
+        remember_me: "Remember me"
+    shared:
+      links:
+        sign_in: "Sign in"
+        forgot_password: "Forgot your password?"

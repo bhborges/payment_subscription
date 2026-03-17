@@ -1,0 +1,74 @@
+<div class="row mb-4">
+    <div class="col">
+        <h1><i class="bi bi-speedometer2 me-2"></i><%= t('dashboard.title') %></h1>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card text-bg-primary">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-people"></i> <%= t('dashboard.total_customers') %></h5>
+                <p class="card-text display-6"><%= @total_customers %></p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-success">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-check-circle"></i> <%= t('dashboard.paid_invoices') %></h5>
+                <p class="card-text display-6"><%= @paid_invoices %></p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-danger">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-x-circle"></i> <%= t('dashboard.failed_invoices') %></h5>
+                <p class="card-text display-6"><%= @failed_invoices %></p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-warning">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-clock"></i> <%= t('dashboard.pending_invoices') %></h5>
+                <p class="card-text display-6"><%= @pending_invoices %></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0"><%= t('dashboard.recent_invoices') %></h5>
+    </div>
+    <div class="card-body">
+        <% if @recent_invoices.any? %>
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th><%= t('invoices.fields.customer') %></th>
+                    <th><%= t('invoices.fields.reference_month') %></th>
+                    <th><%= t('invoices.fields.amount') %></th>
+                    <th><%= t('invoices.fields.status') %></th>
+                    <th><%= t('invoices.fields.processed_at') %></th>
+                </tr>
+            </thead>
+            <tbody>
+                <% @recent_invoices.each do |invoice| %>
+                <tr>
+                    <td><%= link_to invoice.customer.name, invoice.customer %></td>
+                    <td><%= invoice.reference_month %></td>
+                    <td><%= t('shared.currency') %> <%= number_with_precision(invoice.amount, precision: 2) %></td>
+                    <td><%= render "shared/invoice_status_badge", invoice: invoice %></td>
+                    <td><%= invoice.created_at.strftime("%d/%m/%Y %H:%M") %></td>
+                </tr>
+                <% end %>
+            </tbody>
+        </table>
+        <% else %>
+        <p class="text-muted mb-0"><%= t('dashboard.no_invoices_yet') %></p>
+        <% end %>
+    </div>
+</div>

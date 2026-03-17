@@ -1,0 +1,54 @@
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <%= form_with(model: @customer) do |f| %>
+                <% if @customer.errors.any? %>
+                <div class="alert alert-danger">
+                    <h6 class="alert-heading"><%= t('customers.form.errors_title') %></h6>
+                    <ul class="mb-0">
+                        <% @customer.errors.full_messages.each do |message| %>
+                        <li><%= message %></li>
+                        <% end %>
+                    </ul>
+                </div>
+                <% end %>
+
+                <div class="mb-3">
+                    <%= f.label :name, t('customers.form.name'), class: "form-label" %>
+                    <%= f.text_field :name, class: "form-control #{'is-invalid' if @customer.errors[:name].any?}", placeholder: t('customers.form.name_placeholder') %>
+                </div>
+
+                <div class="mb-3">
+                    <%= f.label :email, t('customers.form.email'), class: "form-label" %>
+                    <%= f.email_field :email, class: "form-control #{'is-invalid' if @customer.errors[:email].any?}", placeholder: t('customers.form.email_placeholder') %>
+                </div>
+
+                <div class="mb-3">
+                    <%= f.label :payment_method, t('customers.form.payment_method'), class: "form-label" %>
+                    <%= f.select :payment_method, PaymentMethods::Base.options_for_select, { include_blank: t('customers.form.payment_method_select') }, class: "form-select #{'is-invalid' if @customer.errors[:payment_method].any?}" %>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <%= f.label :due_day, t('customers.form.due_day'), class: "form-label" %>
+                        <%= f.select :due_day, (1..28).map { |d| ["#{t('shared.day_prefix')} #{d}", d] }, { include_blank: t('customers.form.due_day_select') }, class: "form-select #{'is-invalid' if @customer.errors[:due_day].any?}" %>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <%= f.label :amount, t('customers.form.amount'), class: "form-label" %>
+                        <%= f.number_field :amount, class: "form-control #{'is-invalid' if @customer.errors[:amount].any?}", step: 0.01, min: 0.01, placeholder: "0.00" %>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <% submit_label = @customer.persisted? ? t('customers.form.submit_update') : t('customers.form.submit_create') %>
+                    <%= f.submit submit_label, class: "btn btn-primary" %>
+                    <% cancel_path = @customer.persisted? ? customer_path(@customer) : customers_path %>
+                    <%= link_to t('shared.cancel'), cancel_path, class: "btn btn-outline-secondary" %>
+                </div>
+                <% end %>
+            </div>
+        </div>
+    </div>
+</div>

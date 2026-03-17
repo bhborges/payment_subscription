@@ -1,0 +1,20 @@
+gandalf:
+  name: Gandalf the Grey
+  email: gandalf@example.com
+  payment_method: bank_slip
+  due_day: 15
+  amount: 99.90
+
+frodo:
+  name: Frodo Baggins
+  email: frodo@example.com
+  payment_method: credit_card
+  due_day: 10
+  amount: 149.90
+
+bilbo:
+  name: Bilbo Baggins
+  email: bilbo@example.com
+  payment_method: pix
+  due_day: 22
+  amount: 199.90

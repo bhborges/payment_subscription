@@ -1,0 +1,2 @@
+<% status_class = { "pending" => "bg-warning text-dark", "processing" => "bg-info", "paid" => "bg-success", "failed" => "bg-danger" } %>
+<span class="badge <%= status_class[invoice.status] %>"><%= t("invoice_status.#{invoice.status}") %></span>
